@@ -4,7 +4,7 @@ EAPI=7
 
 USE_RUBY="ruby27 ruby30 ruby31 ruby32"
 
-inherit ruby-ng prefix
+inherit ruby-ng
 
 DESCRIPTION="Library packaging and distribution for Ruby."
 HOMEPAGE="https://rubygems.org/ https://github.com/rubygems/rubygems"
@@ -13,10 +13,9 @@ SRC_URI="https://github.com/rubygems/rubygems/tarball/cffd973142d35f1216b530a47e
 KEYWORDS="*"
 LICENSE="GPL-2 || ( Ruby MIT )"
 SLOT="0"
-IUSE="server test"
+IUSE="test"
 RESTRICT="!test? ( test )"
 
-PDEPEND="server? ( =dev-ruby/builder-3* )"
 
 ruby_add_depend "virtual/ruby-ssl"
 ruby_add_bdepend "
@@ -39,9 +38,8 @@ all_ruby_prepare() {
 	sed -i -e '/automatiek/ s:^:#:' -e '/Automatiek/,/^end/ s:^:#:' Rakefile || die
 
 	mkdir -p lib/rubygems/defaults || die
-	cp "${FILESDIR}/gentoo-defaults-5.rb" lib/rubygems/defaults/operating_system.rb || die
+	cp "${FILESDIR}/rubygems-defaults-5.rb" lib/rubygems/defaults/operating_system.rb || die
 
-	eprefixify lib/rubygems/defaults/operating_system.rb
 
 	# Disable broken tests when changing default values:
 	sed -i -e '/test_default_path/,/^  end/ s:^:#:' test/rubygems/test_gem.rb || die
@@ -98,10 +96,6 @@ each_ruby_install() {
 all_ruby_install() {
 	dodoc CHANGELOG.md README.md
 
-	if use server; then
-		newinitd "${FILESDIR}/init.d-gem_server2" gem_server
-		newconfd "${FILESDIR}/conf.d-gem_server" gem_server
-	fi
 }
 
 pkg_postinst() {

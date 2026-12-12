@@ -3,7 +3,7 @@
 
 EAPI=7
 USE_RUBY="ruby3+"
-inherit ruby-fakegem prefix
+inherit ruby-fakegem
 
 DESCRIPTION="Library packaging and distribution for Ruby."
 HOMEPAGE="https://rubygems.org/ https://github.com/rubygems/rubygems"
@@ -26,9 +26,8 @@ all_ruby_prepare() {
 	sed -i -e '/automatiek/ s:^:#:' -e '/Automatiek/,/^end/ s:^:#:' Rakefile || die
 
 	mkdir -p lib/rubygems/defaults || die
-	cp "${FILESDIR}/gentoo-defaults-5.rb" lib/rubygems/defaults/operating_system.rb || die
+	cp "${FILESDIR}/rubygems-defaults-5.rb" lib/rubygems/defaults/operating_system.rb || die
 
-	eprefixify lib/rubygems/defaults/operating_system.rb
 
 	if [ -d "${S}/exe" ]; then
 		export BIN_EXE_DIR=exe
