@@ -1,0 +1,95 @@
+# Distributed under the terms of the GNU General Public License v2
+# Autogen by MARK Devkit
+
+EAPI=7
+USE_RUBY="ruby3+"
+RUBY_FAKEGEM_RECIPE_DOC=""
+RUBY_FAKEGEM_DOCDIR="doc"
+RUBY_FAKEGEM_EXTRADOC="History.rdoc README.md RI.md TODO.rdoc"
+RUBY_FAKEGEM_BINWRAP=""
+RUBY_FAKEGEM_BINDIR="exe"
+RUBY_FAKEGEM_GEMSPEC="${PN}.gemspec"
+inherit ruby-fakegem
+
+DESCRIPTION="RDoc produces HTML and online documentation for Ruby projects."
+HOMEPAGE="https://github.com/ruby/rdoc"
+SRC_URI="https://api.github.com/repos/ruby/rdoc/tarball/refs/tags/v6.17.0 -> rdoc-6.17.0-108d617.tar.gz"
+LICENSE="Ruby MIT"
+SLOT="0"
+KEYWORDS="*"
+IUSE="doc"
+BDEPEND=">=dev-ruby/kpeg-1.1.0-r1
+	>=dev-ruby/racc-1.5.2
+	dev-ruby/rake
+"
+RDEPEND=">=app-eselect/eselect-ruby-20220313
+	>=dev-ruby/psych-4.0.0
+"
+post_src_unpack() {
+	if [ ! -d "${S}/all/${P}" ] ; then
+		mv "${WORKDIR}"/all/ruby-rdoc-* "${S}"/all/"${P}" || die
+	fi
+}
+
+all_ruby_prepare() {
+	# Other packages also have use for a nonexistent directory, bug 321059
+	sed -i -e 's#/nonexistent#/nonexistent_rdoc_tests#g' test/rdoc/rdoc*test.rb || die
+
+	# Avoid unneeded dependency on bundler, bug 603696
+	sed -e '/bundler/ s:^:#:' \
+		-e 's/Bundler::GemHelper.gemspec.full_name/"rdoc"/' \
+		-e "/require 'rubocop'/,/])/ s:^:#:" \
+		-i Rakefile || die
+
+	# Skip rubygems tests since the rubygems test case code is no longer installed by rubygems.
+	sed -i -e '/^task/ s/, :rubygems_test//' Rakefile || die
+
+	sed -e 's:_relative ": "./:' \
+		-e 's/__dir__/"."/' \
+		-i ${RUBY_FAKEGEM_GEMSPEC} || die
+}
+
+each_ruby_prepare() {
+	sed -e "/sh/ s:\"bundle\", \"exec\", :\"${RUBY}\", \"-S\", :" \
+		-i Rakefile || die
+}
+
+all_ruby_compile() {
+	all_fakegem_compile
+
+	if use doc ; then
+		ruby -S exe/rdoc --force-output || die
+		rm -f doc/js/*.gz || die
+	fi
+}
+
+each_ruby_compile() {
+	export LANG=C.UTF-8
+	${RUBY} -S rake generate || die
+}
+
+all_ruby_install() {
+	all_fakegem_install
+
+	for bin in rdoc ri; do
+		ruby_fakegem_binwrapper $bin /usr/bin/$bin-2
+
+		for version in $(ruby_get_use_implementations); do
+			version=`echo ${version} | cut -c 5-`
+			if use ruby_targets_ruby${version}; then
+				ruby_fakegem_binwrapper $bin /usr/bin/${bin}${version}
+				sed -i -e "1s/env ruby/ruby${version}/" \
+					"${ED}/usr/bin/${bin}${version}" || die
+			fi
+		done
+	done
+}
+
+pkg_postinst() {
+	if [[ ! -n $(readlink "${ROOT}"/usr/bin/rdoc) ]] ; then
+		eselect ruby set $(eselect --brief --colour=no ruby show | head -n1)
+	fi
+}
+
+
+# vim: filetype=ebuild
