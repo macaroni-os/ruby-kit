@@ -16,7 +16,8 @@ SRC_URI="https://github.com/ruby/matrix/tarball/29a110d587e2a389618072f8a6287f0c
 KEYWORDS="*"
 LICENSE="|| ( Ruby BSD-2 )"
 SLOT="0"
-IUSE=""
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 ruby_add_bdepend "test? ( dev-ruby/test-unit )"
 

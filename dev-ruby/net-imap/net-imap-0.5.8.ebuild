@@ -16,7 +16,8 @@ SRC_URI="https://github.com/ruby/net-imap/tarball/f76d433f73c1b0ac67dc831357cbf2
 KEYWORDS="*"
 LICENSE="|| ( Ruby BSD-2 )"
 SLOT="0"
-IUSE=""
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 ruby_add_bdepend "test? ( dev-ruby/test-unit )"
 

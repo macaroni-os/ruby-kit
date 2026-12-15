@@ -17,7 +17,8 @@ SRC_URI="https://github.com/ruby/json/tarball/a29cb77d5234c504f34e326ed6eb826997
 KEYWORDS="*"
 LICENSE="Ruby"
 SLOT="2"
-IUSE=""
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 RDEPEND="${RDEPEND}"
 DEPEND="${DEPEND}

@@ -16,7 +16,8 @@ SRC_URI="https://github.com/ruby/prime/tarball/a5546263bebeb465adaeb6fabda9d8ad4
 KEYWORDS="*"
 LICENSE="|| ( Ruby BSD-2 )"
 SLOT="0"
-IUSE=""
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 ruby_add_bdepend "test? ( dev-ruby/test-unit )"
 

@@ -18,7 +18,8 @@ SRC_URI="https://github.com/ruby/rake/tarball/d84f6ef7f3540a1d0e95fabe451ea3a161
 KEYWORDS="*"
 LICENSE="MIT"
 SLOT="0"
-IUSE="doc"
+IUSE="doc test"
+RESTRICT="!test? ( test )"
 
 DEPEND+=" app-arch/gzip"
 

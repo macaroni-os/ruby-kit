@@ -16,7 +16,8 @@ SRC_URI="https://github.com/ruby/net-smtp/tarball/a0075eb8a74910bd05566f0a208589
 KEYWORDS="*"
 LICENSE="|| ( Ruby BSD-2 )"
 SLOT="0"
-IUSE=""
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 ruby_add_bdepend "test? ( dev-ruby/test-unit )"
 

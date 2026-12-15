@@ -19,7 +19,8 @@ SRC_URI="https://github.com/ruby/rdoc/tarball/9684f8537018aa99cb718417bf7ab3443b
 KEYWORDS="*"
 LICENSE="Ruby MIT"
 SLOT="0"
-IUSE="doc"
+IUSE="doc test"
+RESTRICT="!test? ( test )"
 
 RDEPEND+=">=app-eselect/eselect-ruby-20220313"
 

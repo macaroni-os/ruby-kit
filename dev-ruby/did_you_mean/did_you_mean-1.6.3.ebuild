@@ -15,7 +15,8 @@ SRC_URI="https://rubygems.org/downloads/did_you_mean-1.6.3.gem -> did_you_mean-1
 KEYWORDS="*"
 LICENSE="MIT"
 SLOT="2.6"
-IUSE=""
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 ruby_add_bdepend "test? ( dev-ruby/minitest:5 )"
 

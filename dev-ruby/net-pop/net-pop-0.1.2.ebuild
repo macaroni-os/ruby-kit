@@ -16,7 +16,8 @@ SRC_URI="https://github.com/ruby/net-pop/tarball/0ed5794e8eaa8f4a4f1f402936ee56c
 KEYWORDS="*"
 LICENSE="|| ( Ruby BSD-2 )"
 SLOT="0"
-IUSE=""
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 ruby_add_bdepend "test? ( dev-ruby/test-unit )"
 

@@ -16,7 +16,8 @@ SRC_URI="https://github.com/ruby/irb/tarball/ef6037140e54fa4cc5f9b8d328fed680658
 KEYWORDS="*"
 LICENSE="|| ( Ruby BSD-2 )"
 SLOT="0"
-IUSE=""
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 ruby_add_bdepend "test? ( dev-ruby/test-unit )"
 ruby_add_rdepend "dev-ruby/reline"
