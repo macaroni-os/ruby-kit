@@ -1,30 +1,26 @@
 # Distributed under the terms of the GNU General Public License v2
+# Autogen by MARK Devkit
 
 EAPI=7
-
-USE_RUBY="ruby27 ruby30 ruby31 ruby32"
+USE_RUBY="ruby3+"
 RUBY_FAKEGEM_RECIPE_DOC="none"
 RUBY_FAKEGEM_EXTRADOC="README.rdoc README.ja.rdoc TODO ChangeLog"
 RUBY_FAKEGEM_GEMSPEC="${PN}.gemspec"
 RUBY_FAKEGEM_EXTENSIONS=(ext/racc/cparse/extconf.rb)
 RUBY_FAKEGEM_EXTENSION_LIBDIR="lib/racc/cparse"
-
 inherit ruby-fakegem
 
 DESCRIPTION="Racc is an LALR(1) parser generator.  It is written in Ruby itself, and generates ruby programs."
 HOMEPAGE="https://github.com/ruby/racc"
-SRC_URI="https://github.com/ruby/racc/tarball/5229883dca5b451c8bfd322272ccd2ca6d526695 -> racc-1.8.1-5229883.tar.gz"
-
-KEYWORDS="*"
+SRC_URI="https://api.github.com/repos/ruby/racc/tarball/refs/tags/v1.8.1 -> racc-1.8.1-5229883.tar.gz"
 LICENSE="LGPL-2.1"
 SLOT="0"
-IUSE="doc test"
-
-ruby_add_rdepend "virtual/ruby-ssl"
-
-ruby_add_bdepend "dev-ruby/rake
-	test? ( dev-ruby/minitest )"
-
+KEYWORDS="*"
+IUSE="doc"
+BDEPEND="dev-ruby/rake
+"
+RDEPEND="virtual/ruby-ssl
+"
 post_src_unpack() {
 	if [ ! -d "${S}/all/${P}" ] ; then
 		mv "${WORKDIR}"/all/ruby-racc-* "${S}"/all/"${P}" || die
@@ -54,3 +50,6 @@ all_ruby_install() {
 	docinto examples
 	dodoc -r sample
 }
+
+
+# vim: filetype=ebuild
